@@ -1,0 +1,54 @@
+version: 2
+
+sources:
+  - name: raw
+    database: HEALTHCARE_DB
+    schema: RAW
+    description: "Raw healthcare data from Synthea loaded via Azure"
+    
+    tables:
+      - name: patients
+        description: "Patient demographic and insurance information"
+        columns:
+          - name: Id
+            description: "Unique patient identifier"
+            tests:
+              - unique
+              - not_null
+              
+      - name: encounters
+        description: "Healthcare encounters (visits, procedures, admissions)"
+        columns:
+          - name: Id
+            description: "Unique encounter identifier"
+            tests:
+              - unique
+              - not_null
+          - name: PATIENT
+            description: "Foreign key to patients"
+            tests:
+              - not_null
+              
+      - name: conditions
+        description: "Patient diagnoses and conditions"
+        columns:
+          - name: PATIENT
+            description: "Foreign key to patients"
+            tests:
+              - not_null
+              
+      - name: medications
+        description: "Prescribed medications"
+        columns:
+          - name: PATIENT
+            description: "Foreign key to patients"
+            tests:
+              - not_null
+              
+      - name: observations
+        description: "Lab results and vital signs"
+        columns:
+          - name: PATIENT
+            description: "Foreign key to patients"
+            tests:
+              - not_null
